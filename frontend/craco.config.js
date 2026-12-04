@@ -40,6 +40,14 @@ module.exports = {
         };
       }
       
+      // A dependency in node_modules uses a dynamic require(), which webpack reports as
+      // "Critical dependency". CRA turns warnings into errors when CI=true (Netlify sets
+      // it), so the deploy failed. Ignore only that warning, and only from node_modules.
+      webpackConfig.ignoreWarnings = [
+        ...(webpackConfig.ignoreWarnings || []),
+        { module: /node_modules/, message: /Critical dependency/ },
+      ];
+
       return webpackConfig;
     },
   },

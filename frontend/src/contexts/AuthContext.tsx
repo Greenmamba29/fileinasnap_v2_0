@@ -4,8 +4,13 @@ import { createClient } from '@supabase/supabase-js';
 import analytics from '../utils/analytics';
 
 // Initialize Supabase client with your credentials
-const supabaseUrl = process.env.REACT_APP_SUPABASE_URL!;
-const supabaseAnonKey = process.env.REACT_APP_SUPABASE_ANON_KEY!;
+// Same placeholder fallback as lib/supabaseClient.js: without it a missing env var
+// threw "supabaseUrl is required" at import time and the whole app rendered blank.
+const supabaseUrl = process.env.REACT_APP_SUPABASE_URL || 'https://placeholder.supabase.co';
+const supabaseAnonKey = process.env.REACT_APP_SUPABASE_ANON_KEY || 'placeholder-key';
+if (!process.env.REACT_APP_SUPABASE_URL || !process.env.REACT_APP_SUPABASE_ANON_KEY) {
+  console.warn('REACT_APP_SUPABASE_URL / REACT_APP_SUPABASE_ANON_KEY are not set; sign-in is disabled.');
+}
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
   auth: {
